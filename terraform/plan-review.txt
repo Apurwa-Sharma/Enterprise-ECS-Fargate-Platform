@@ -1,0 +1,130 @@
+aws_vpc.main: Refreshing state... [id=vpc-0a560e58457a515b2]
+data.aws_availability_zones.available: Reading...
+aws_ecr_repository.django_notes_backend: Refreshing state... [id=django-notes-backend]
+aws_ecr_repository.django_notes_nginx: Refreshing state... [id=django-notes-nginx]
+data.aws_availability_zones.available: Read complete after 0s [id=ap-south-1]
+aws_security_group.django_nginx: Refreshing state... [id=sg-07a9a26d8b36b2c94]
+aws_subnet.this["public_az2"]: Refreshing state... [id=subnet-00395457880c309da]
+aws_subnet.this["public_az1"]: Refreshing state... [id=subnet-05ee3536b0f608673]
+aws_security_group.django_backend: Refreshing state... [id=sg-0448cd84ebdfbcb73]
+aws_internet_gateway.main: Refreshing state... [id=igw-06c2073e2c9598809]
+aws_subnet.this["ecs_az2"]: Refreshing state... [id=subnet-07aa9c1087127dd26]
+aws_subnet.this["database_az1"]: Refreshing state... [id=subnet-00fa85f5a9908bf98]
+aws_route_table.ecs_private: Refreshing state... [id=rtb-056f0c92731964fab]
+aws_route_table.public: Refreshing state... [id=rtb-062794daea29b9db1]
+aws_route_table.database_private: Refreshing state... [id=rtb-005b9847b61e477b4]
+aws_subnet.this["database_az2"]: Refreshing state... [id=subnet-05e1d69e37ddb247b]
+aws_subnet.this["ecs_az1"]: Refreshing state... [id=subnet-01cd08e1572ef2329]
+aws_security_group.django_rds: Refreshing state... [id=sg-045947b51d6132f30]
+aws_security_group.django_alb: Refreshing state... [id=sg-00be162e627d5f092]
+aws_vpc_security_group_egress_rule.nginx_to_backend_http: Refreshing state... [id=sgr-040a122c458d14fe4]
+aws_vpc_security_group_ingress_rule.backend_http_from_nginx: Refreshing state... [id=sgr-09f01ce7a37453ee2]
+aws_route.public_internet: Refreshing state... [id=r-rtb-062794daea29b9db11080289494]
+aws_route_table_association.this["database_az2"]: Refreshing state... [id=rtbassoc-0870fcf5d596a02c3]
+aws_route_table_association.this["public_az2"]: Refreshing state... [id=rtbassoc-0ab2953dca55c00ed]
+aws_route_table_association.this["ecs_az2"]: Refreshing state... [id=rtbassoc-087cf9516dbd9df0f]
+aws_route_table_association.this["public_az1"]: Refreshing state... [id=rtbassoc-03a1635d40d6ee8c1]
+aws_route_table_association.this["ecs_az1"]: Refreshing state... [id=rtbassoc-0fc5e0872f1f21669]
+aws_route_table_association.this["database_az1"]: Refreshing state... [id=rtbassoc-067b2cba7b8f1f2ee]
+aws_vpc_security_group_ingress_rule.nginx_http_from_alb: Refreshing state... [id=sgr-06ed36784dde93e4d]
+aws_vpc_security_group_egress_rule.backend_to_rds_mysql: Refreshing state... [id=sgr-0c7fb5533ed72add5]
+aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-04828cf33212895d2]
+aws_vpc_security_group_egress_rule.alb_to_nginx_http: Refreshing state... [id=sgr-0d1cfbcadcaddcdfe]
+aws_vpc_security_group_ingress_rule.rds_mysql_from_backend: Refreshing state... [id=sgr-06666a08205c44045]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_security_group.django_alb will be updated in-place
+  ~ resource "aws_security_group" "django_alb" {
+      ~ egress                 = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Allow HTTP traffic to the Nginx tier."
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-07a9a26d8b36b2c94",
+                ]
+              - self             = false
+              - to_port          = 80
+            },
+        ]
+        id                     = "sg-00be162e627d5f092"
+        name                   = "django-alb-sg"
+        tags                   = {
+            "Environment" = "dev"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "django-alb-sg"
+            "Project"     = "django-notes"
+        }
+        # (8 unchanged attributes hidden)
+    }
+
+  # aws_security_group.django_backend will be updated in-place
+  ~ resource "aws_security_group" "django_backend" {
+      ~ egress                 = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Allow MySQL traffic to the database tier."
+              - from_port        = 3306
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-045947b51d6132f30",
+                ]
+              - self             = false
+              - to_port          = 3306
+            },
+        ]
+        id                     = "sg-0448cd84ebdfbcb73"
+        name                   = "django-backend-sg"
+        tags                   = {
+            "Environment" = "dev"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "django-backend-sg"
+            "Project"     = "django-notes"
+        }
+        # (8 unchanged attributes hidden)
+    }
+
+  # aws_security_group.django_nginx will be updated in-place
+  ~ resource "aws_security_group" "django_nginx" {
+      ~ egress                 = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Allow application traffic to the Django backend."
+              - from_port        = 8000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0448cd84ebdfbcb73",
+                ]
+              - self             = false
+              - to_port          = 8000
+            },
+        ]
+        id                     = "sg-07a9a26d8b36b2c94"
+        name                   = "django-nginx-sg"
+        tags                   = {
+            "Environment" = "dev"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "django-nginx-sg"
+            "Project"     = "django-notes"
+        }
+        # (8 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 3 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
