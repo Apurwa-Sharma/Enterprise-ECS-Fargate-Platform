@@ -71,7 +71,7 @@ Solid lines show user requests. Dotted lines show supporting services.
 | Load balancer | Internet-facing ALB, HTTP on port 80, health check on `/health` |
 | ECS services | `django-notes-dev-nginx` and `django-notes-dev-backend`, 0.25 vCPU and 512 MiB per task |
 | Auto Scaling | Each service: 2 to 4 tasks, target 70% average CPU |
-| Database | `db.t3.micro`, single-AZ, 20 GiB encrypted gp3, not publicly accessible, 1-day backup retention |
+| Database | `db.t3.micro`, single-AZ (Multi-AZ can be enabled for production high availability), 20 GiB encrypted gp3, not publicly accessible, 1-day backup retention |
 | Images | ECR repositories `django-notes-backend` and `django-notes-nginx`, scanned on push |
 | Logs | `/ecs/django-notes-nginx` and `/ecs/django-notes-backend`, kept for 7 days |
 
